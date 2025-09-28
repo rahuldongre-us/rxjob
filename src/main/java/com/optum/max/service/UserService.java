@@ -9,9 +9,11 @@ import com.optum.max.mapper.UserMapper;
 import com.optum.max.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserService {
 
     private final UserRepository userRepository;
@@ -19,6 +21,7 @@ public class UserService {
     public UserDto createUser(CreateUserRequest userDto) {
         User user = UserMapper.toEntity(userDto);
         User saved = userRepository.save(user);
+        log.debug("Saving user: {}", saved);
         return UserMapper.toDto(saved);
     }
 
