@@ -1,4 +1,4 @@
-package com.optum.demo;
+package com.optum.max;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
